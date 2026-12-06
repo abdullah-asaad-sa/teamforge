@@ -7,7 +7,7 @@ const cleanHtml = sanitizeHtml(dirtyHtml, {
 });
 
 if (cleanHtml !== '<b>Safe comment</b>') {
-  throw new Error(\`Unexpected sanitizer output: \${cleanHtml}\`);
+  throw new Error('Unexpected sanitizer output: ' + cleanHtml);
 }
 
 console.log('sanitize-html runtime smoke test passed.');
