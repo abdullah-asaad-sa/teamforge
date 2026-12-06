@@ -53,7 +53,7 @@ jobs:
       - name: Typecheck & Build
         run: pnpm build
       - name: Verify HTML sanitizer runtime
-        run: node scripts/check-sanitizer.mjs
+        run: node apps/api/scripts/check-sanitizer.mjs
       - name: Unit Tests
         run: pnpm test
       - name: Integration & Security Tests
