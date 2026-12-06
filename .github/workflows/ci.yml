@@ -4,7 +4,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: teamforge-ci-\${{ github.workflow }}-\${{ github.ref }}
+  group: teamforge-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 on:
@@ -58,6 +58,7 @@ jobs:
         run: pnpm test
       - name: Integration & Security Tests
         env:
+          DATABASE_URL: postgresql://teamforge:teamforge_ci_pass@127.0.0.1:5432/teamforge_test?schema=public
           TEST_DATABASE_URL: postgresql://teamforge:teamforge_ci_pass@127.0.0.1:5432/teamforge_test?schema=public
           REDIS_HOST: 127.0.0.1
           REDIS_PORT: 6379
