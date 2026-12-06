@@ -52,10 +52,13 @@ jobs:
         run: pnpm --filter @teamforge/api db:generate && pnpm --filter @teamforge/api db:migrate:deploy
       - name: Typecheck & Build
         run: pnpm build
+      - name: Verify HTML sanitizer runtime
+        run: node apps/api/scripts/check-sanitizer.mjs
       - name: Unit Tests
         run: pnpm test
       - name: Integration & Security Tests
         env:
+          DATABASE_URL: postgresql://teamforge:teamforge_ci_pass@127.0.0.1:5432/teamforge_test?schema=public
           TEST_DATABASE_URL: postgresql://teamforge:teamforge_ci_pass@127.0.0.1:5432/teamforge_test?schema=public
           REDIS_HOST: 127.0.0.1
           REDIS_PORT: 6379

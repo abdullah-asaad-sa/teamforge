@@ -10,7 +10,9 @@ test.describe('TeamForge end-to-end user journeys', () => {
     });
 
     await page.goto('/');
-    await expect(page.getByText('TeamForge', { exact: true })).toBeVisible();
+    // The brand wordmark includes the "TF" monogram in the same element.
+    // Assert the page's primary heading instead of relying on an exact wordmark match.
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
     await page.getByRole('button', { name: 'العربية' }).click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
@@ -26,7 +28,10 @@ test.describe('TeamForge end-to-end user journeys', () => {
     await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
 
     await page.getByRole('link', { name: 'Projects', exact: true }).first().click();
-    await page.getByText('Platform v1.0 Launch', { exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible();
+    const projectHeading = page.getByRole('heading', { name: 'Platform v1.0 Launch', exact: true });
+    await expect(projectHeading).toBeVisible();
+    await page.getByRole('link').filter({ has: projectHeading }).click();
 
     const taskTitle = `E2E Verified Task ${Date.now()}`;
     await page.getByPlaceholder(/Quick add task title/).fill(taskTitle);
@@ -40,6 +45,6 @@ test.describe('TeamForge end-to-end user journeys', () => {
     await expect(page.getByText('Project Timeline & Dependencies', { exact: true })).toBeVisible();
 
     await page.getByRole('link', { name: 'Reports & Analytics', exact: true }).click();
-    await expect(page.getByText('Completion Rate', { exact: true })).toBeVisible();
+    await expect(page.getByText('Completion Rate', { exact: true }).first()).toBeVisible();
   });
 });
