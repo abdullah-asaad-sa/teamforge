@@ -1,0 +1,3 @@
+# Data Dictionary
+Defined authoritatively in `apps/api/prisma/schema.prisma` (migration `20261129202001_init`).
+Key tables: `User`, `UserProfile`, `UserSession`, `EmailVerificationToken`, `PasswordResetToken`, `Workspace`, `WorkspaceMember`, `WorkspaceInvitation`, `Workflow`, `WorkflowStatus`, `WorkflowTransition`, `Project`, `ProjectMember`, `ProjectMilestone`, `Label`, `Task`, `TaskAssignee`, `TaskDependency`, `TaskLabel`, `TaskWatcher`, `TaskTimeEntry`, `TaskComment`, `CommentMention`, `Attachment`, `Notification`, `NotificationPreference`, `ActivityLog`, `OutboxEvent`, `IdempotencyRecord`, `CapturedEmail`.

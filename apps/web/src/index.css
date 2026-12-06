@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --tf-surface: #ffffff;
+    --tf-border: #e2e8f0;
+    --tf-brand: #4f46e5;
+  }
+  .dark {
+    --tf-surface: #0f172a;
+    --tf-border: #1e293b;
+  }
+  html[dir='ltr'] body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  html[dir='rtl'] body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/* Custom subtle scrollbars for Kanban & tables */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes tfFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tfModalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.tf-fade-up {
+  animation: tfFadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.tf-modal-pop {
+  animation: tfModalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.tf-card-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.tf-card-hover:hover {
+  transform: translateY(-2px);
+}

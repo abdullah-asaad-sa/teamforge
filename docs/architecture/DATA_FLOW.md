@@ -1,0 +1,2 @@
+# End-to-End Mutation Data Flow
+`User Action -> React Hook Form / Zod -> API Request (/api/v1) -> JwtAuthGuard (JWT + active UserSession) -> PermissionsService (Workspace + Project RBAC) -> Domain Engine (Workflow / Dependency Cycle / Optimistic Version) -> PostgreSQL $transaction (Entity + ActivityLog + OutboxEvent) -> BullMQ Outbox Queue -> Worker publishes to Redis Pub/Sub -> Socket.IO Redis Adapter -> Authorized Room Clients -> TanStack Query Cache Invalidation`

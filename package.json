@@ -1,0 +1,24 @@
+{
+  "name": "teamforge",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @teamforge/api --filter @teamforge/worker --filter @teamforge/web dev",
+    "build": "pnpm --filter @teamforge/shared-types build && pnpm --filter @teamforge/contracts build && pnpm --filter @teamforge/api build && pnpm --filter @teamforge/worker build && pnpm --filter @teamforge/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @teamforge/api test",
+    "test:integration": "pnpm --filter @teamforge/api test:integration",
+    "db:generate": "pnpm --filter @teamforge/api db:generate",
+    "db:migrate": "pnpm --filter @teamforge/api db:migrate",
+    "db:seed": "pnpm --filter @teamforge/api db:seed",
+    "test:e2e": "node scripts/run-e2e.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2"
+  }
+}
