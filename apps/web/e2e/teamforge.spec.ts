@@ -30,7 +30,7 @@ test.describe('TeamForge end-to-end user journeys', () => {
     await page.getByRole('link', { name: 'Projects', exact: true }).first().click();
     await page.getByText('Platform v1.0 Launch', { exact: true }).click();
 
-    const taskTitle = \`E2E Verified Task \${Date.now()}\`;
+    const taskTitle = `E2E Verified Task ${Date.now()}`;
     await page.getByPlaceholder(/Quick add task title/).fill(taskTitle);
     await page.getByRole('button', { name: 'New Task', exact: true }).click();
     await expect(page.getByText(taskTitle, { exact: true })).toBeVisible();
