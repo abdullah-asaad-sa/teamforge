@@ -18,6 +18,10 @@ function sha256(value: string): string {
   return crypto.createHash('sha256').update(value).digest('hex');
 }
 
+function emailVerificationRequired(): boolean {
+  return process.env.REQUIRE_EMAIL_VERIFICATION === 'true';
+}
+
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
@@ -153,7 +157,7 @@ export class AuthService {
     if (!valid) {
       throw new UnauthorizedException({ code: 'INVALID_CREDENTIALS', message: 'Invalid email or password' });
     }
-    if (process.env.REQUIRE_EMAIL_VERIFICATION === 'true' && !user.emailVerified) {
+    if (emailVerificationRequired() && !user.emailVerified) {
       throw new UnauthorizedException({ code: 'EMAIL_NOT_VERIFIED', message: 'Verify your email before signing in' });
     }
 
@@ -214,7 +218,7 @@ export class AuthService {
       });
     }
 
-    if (session.expiresAt < new Date() || session.user.status !== 'ACTIVE' || !session.user.emailVerified) {
+    if (session.expiresAt < new Date() || session.user.status !== 'ACTIVE' || (emailVerificationRequired() && !session.user.emailVerified)) {
       throw new UnauthorizedException({ code: 'SESSION_EXPIRED', message: 'Session expired' });
     }
 
@@ -354,7 +358,7 @@ export class AuthService {
       select: { revokedAt: true, expiresAt: true, userId: true, user: { select: { status: true, emailVerified: true } } },
     });
     if (!session || session.revokedAt || session.expiresAt.getTime() <= Date.now() || session.userId !== payload.sub ||
-        session.user.status !== 'ACTIVE' || !session.user.emailVerified) {
+        session.user.status !== 'ACTIVE' || (emailVerificationRequired() && !session.user.emailVerified)) {
       throw new UnauthorizedException({ code: 'SESSION_INVALID', message: 'Session is expired or revoked' });
     }
     return {
