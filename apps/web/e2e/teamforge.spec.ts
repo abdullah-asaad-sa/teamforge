@@ -45,6 +45,6 @@ test.describe('TeamForge end-to-end user journeys', () => {
     await expect(page.getByText('Project Timeline & Dependencies', { exact: true })).toBeVisible();
 
     await page.getByRole('link', { name: 'Reports & Analytics', exact: true }).click();
-    await expect(page.getByText('Completion Rate', { exact: true })).toBeVisible();
+    await expect(page.getByText('Completion Rate', { exact: true }).first()).toBeVisible();
   });
 });
